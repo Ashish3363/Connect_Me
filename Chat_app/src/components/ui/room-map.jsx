@@ -1,10 +1,12 @@
-// Map of nearby rooms: "You" in the center, distance rings at 250 m / 500 m / 1 km,
-// and each room as a round floating bubble placed by its real distance.
+// Map of nearby rooms: "You" in the center (0 m), evenly spaced distance rings
+// at 250 m / 500 m / 750 m / 1 km, and each room as a round floating bubble
+// placed by its real distance.
 
 const MAX_DISTANCE_M = 1000
 const RINGS = [
   { m: 250, label: '250 m' },
   { m: 500, label: '500 m' },
+  { m: 750, label: '750 m' },
   { m: 1000, label: '1 km' },
 ]
 
@@ -22,11 +24,17 @@ const ANGLE_TRIES = 360 / ANGLE_STEP
 // When a ring is full, move the bubble outward by this much and try again.
 const RADIUS_STEP = 2
 
-// Distance in metres -> radius in %. Linear between MIN_RADIUS and MAX_RADIUS,
-// so rings and bubbles use the same scale and nearby rooms keep their order.
-function radiusFor(distanceM) {
+// Distance in metres -> radius in %. Linear from the centre (0 m) to
+// MAX_RADIUS (1 km), so every 250 m ring has the same spacing.
+function ringRadius(distanceM) {
   const d = Math.min(Math.max(distanceM || 0, 0), MAX_DISTANCE_M)
-  return MIN_RADIUS + (d / MAX_DISTANCE_M) * (MAX_RADIUS - MIN_RADIUS)
+  return (d / MAX_DISTANCE_M) * MAX_RADIUS
+}
+
+// Same scale as the rings, but very close rooms are pushed out to MIN_RADIUS
+// so their bubble never covers the "You" marker.
+function radiusFor(distanceM) {
+  return Math.max(MIN_RADIUS, ringRadius(distanceM))
 }
 
 function hashOf(str) {
@@ -113,7 +121,7 @@ export default function RoomMap({ rooms, onSelectRoom }) {
   return (
     <div className="room-map">
       {RINGS.map((ring) => {
-        const size = `${radiusFor(ring.m) * 2}%`
+        const size = `${ringRadius(ring.m) * 2}%`
         return (
           <div key={ring.m} className="room-map-ring" style={{ width: size, height: size }}>
             <span className="room-map-ring-label">{ring.label}</span>
