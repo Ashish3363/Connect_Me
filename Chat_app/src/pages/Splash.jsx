@@ -19,8 +19,8 @@ export default function Splash() {
   }, [])
 
   return (
-    // Outer wrapper stays fully opaque black — never fades, so the aurora body
-    // can never bleed through during the exit transition.
+    // Outer wrapper stays fully opaque black and never fades, so the screen
+    // stays black during the exit transition.
     <main className="flex min-h-screen w-full items-center justify-center bg-black px-8">
       <motion.div
         initial={{ opacity: 0, y: 12 }}

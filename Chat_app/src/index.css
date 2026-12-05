@@ -53,30 +53,14 @@ body,
   width: 100%;
 }
 
-/* Global dark aurora backdrop — every glass surface floats over this. */
+/* Solid black base. Every page paints its own background on top, so this
+   only shows while the app or a lazy route is loading. It must stay black
+   to avoid a colour flash on refresh. */
 body {
   min-height: 100vh;
   color: var(--text);
-  background-color: #0a0b18;
-  background-image:
-    radial-gradient(at 14% 18%, rgba(139, 123, 255, 0.5) 0px, transparent 52%),
-    radial-gradient(at 86% 12%, rgba(255, 111, 174, 0.42) 0px, transparent 50%),
-    radial-gradient(at 78% 84%, rgba(74, 198, 255, 0.4) 0px, transparent 52%),
-    radial-gradient(at 22% 82%, rgba(123, 97, 255, 0.42) 0px, transparent 52%);
-  background-size: 200% 200%;
-  background-attachment: fixed;
-  animation: auroraDrift 22s ease-in-out infinite;
+  background-color: #000;
   overflow-x: hidden;
-}
-
-@keyframes auroraDrift {
-  0% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body { animation: none; }
 }
 
 /* Shared glass primitive */
