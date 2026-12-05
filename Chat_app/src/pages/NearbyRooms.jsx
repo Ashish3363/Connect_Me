@@ -6,7 +6,8 @@ import { getPosition } from '../services/geo'
 import analytics, { LocationPermissionStatus } from '../analytics'
 import StartChatBox from '../components/StartChatBox'
 import CinematicSwitch from '../components/ui/cinematic-glow-toggle'
-import RadarRoomScanner from '../components/ui/RadarRoomScanner'
+import DominoLoader from '../components/ui/domino-loader'
+import RoomMap from '../components/ui/room-map'
 import { useBlockBack } from '../components/hooks/use-block-back'
 import '../styles/rooms.css'
 
@@ -97,6 +98,7 @@ function HamburgerMenu() {
     </div>
   )
 }
+
 
 function NearbyRooms() {
   const navigate = useNavigate()
@@ -204,10 +206,14 @@ function NearbyRooms() {
                 {startError && <p className="start-error">{startError}</p>}
               </>
             )}
-            <RadarRoomScanner
-              rooms={rooms || []}
-              onSelectRoom={(roomId) => navigate(`/rooms/${roomId}`)}
-            />
+            {rooms === null ? (
+              <DominoLoader label="Scanning for active rooms" />
+            ) : (
+              <RoomMap
+                rooms={rooms}
+                onSelectRoom={(roomId) => navigate(`/rooms/${roomId}`)}
+              />
+            )}
           </>
         )}
       </div>
